@@ -1,0 +1,74 @@
+<!--
+  index.html — Struktur halaman utama aplikasi "Tebak Masa Depan"
+  Berisi elemen UI: judul, input pertanyaan, tombol ramalan,
+  area loading, hasil ramalan, angka keberuntungan, dan riwayat.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔮 Tebak Masa Depan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="title">🔮 Tebak Masa Depan 🔮</h1>
+      <p class="subtitle">Tanyakan apa saja, tapi jangan salahkan cenayang kalau hasilnya zonk.</p>
+    </header>
+
+    <section class="card fortune-card">
+      <label for="question" class="visually-hidden">Pertanyaanmu</label>
+      <input
+        type="text"
+        id="question"
+        class="question-input"
+        placeholder="Contoh: Apakah saya akan cepat kaya?"
+        maxlength="200"
+        autocomplete="off"
+      >
+
+      <button type="button" id="predict-btn" class="predict-btn">
+        🔮 Ramalkan!
+      </button>
+
+      <div id="loading" class="loading hidden" aria-live="polite">
+        <div class="crystal-ball">
+          <span class="crystal-glow"></span>
+        </div>
+        <p class="loading-text">Cenayang sedang menerawang...</p>
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div id="result" class="result hidden" aria-live="polite">
+        <p class="result-label">Ramalan untukmu:</p>
+        <p id="result-text" class="result-text"></p>
+        <p id="lucky-number" class="lucky-number"></p>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <h2 class="history-title">📜 Riwayat Ramalan</h2>
+        <button type="button" id="clear-history-btn" class="clear-btn">
+          🗑️ Hapus Riwayat
+        </button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">Belum ada ramalan. Coba tanyakan sesuatu!</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>✨ Hiburan semata — jangan dijadikan patokan hidup ✨</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
